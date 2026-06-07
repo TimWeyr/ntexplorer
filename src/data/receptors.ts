@@ -1,0 +1,130 @@
+// ============================================================
+// Neurotransmitter Atlas – Receptor Data
+// ============================================================
+
+import type { Receptor } from '@/lib/types';
+
+export const receptors: Receptor[] = [
+  {
+    id: 'd1',
+    name: 'D1-Rezeptor',
+    shortName: 'D1',
+    description:
+      'D1-artiger Rezeptor. Aktiviert Adenylylzyklase über Gs-Protein → cAMP-Erhöhung. Wichtig für Arbeitsgedächtnis, Aufmerksamkeit und Motorik.',
+    summary: 'D1-like Rezeptor: Gs-gekoppelt, cAMP-aktivierend',
+    tags: ['d1-like', 'gs', 'camp', 'kognition'],
+    modelStatus: 'established',
+    evidenceLevel: 'textbook',
+    confidence: 'high',
+    relatedIds: ['d5', 'd2'],
+    neurotransmitterId: 'dopamine',
+    family: 'D1-like',
+    signalCoupling: ['Gs'],
+    cAMPEffect: 'increase',
+    isAutoreceptor: false,
+    brainRegionIds: ['pfc', 'dorsal_striatum', 'nucleus_accumbens'],
+    functions: ['Arbeitsgedächtnis', 'Aufmerksamkeit', 'Motivation', 'Motorik', 'kortikale Modulation'],
+    clinicalRelevance: 'Zielstruktur für kognitionsfördernde Ansätze (Forschungsbereich)',
+  },
+  {
+    id: 'd5',
+    name: 'D5-Rezeptor',
+    shortName: 'D5',
+    description:
+      'D1-artiger Rezeptor mit höherer Affinität zu Dopamin als D1. Ebenfalls Gs-gekoppelt.',
+    summary: 'D1-like Rezeptor: Gs-gekoppelt, cAMP-aktivierend, hohe Affinität',
+    tags: ['d1-like', 'gs', 'camp'],
+    modelStatus: 'established',
+    evidenceLevel: 'textbook',
+    confidence: 'medium',
+    relatedIds: ['d1', 'd2'],
+    neurotransmitterId: 'dopamine',
+    family: 'D1-like',
+    signalCoupling: ['Gs'],
+    cAMPEffect: 'increase',
+    isAutoreceptor: false,
+    brainRegionIds: ['hippocampus', 'hypothalamus_arcuate'],
+    functions: ['Gedächtnismodulation', 'Aufmerksamkeit'],
+  },
+  {
+    id: 'd2',
+    name: 'D2-Rezeptor',
+    shortName: 'D2',
+    description:
+      'D2-artiger Rezeptor, Gi/o-gekoppelt. Zentrale klinische Zielstruktur aller Antipsychotika. Existiert als Autorezeptor (präsynaptisch) und postsynaptischer Rezeptor.',
+    summary: 'D2-like Rezeptor: Gi/o-gekoppelt, cAMP-hemmend, wichtigstes antipsychotisches Target',
+    tags: ['d2-like', 'gi', 'antipsychotisch', 'autorezeptor', 'prolaktin'],
+    modelStatus: 'established',
+    evidenceLevel: 'textbook',
+    confidence: 'high',
+    relatedIds: ['d3', 'd4', 'd1'],
+    neurotransmitterId: 'dopamine',
+    family: 'D2-like',
+    signalCoupling: ['Gi/o'],
+    cAMPEffect: 'decrease',
+    isAutoreceptor: true,
+    brainRegionIds: [
+      'nucleus_accumbens',
+      'dorsal_striatum',
+      'pfc',
+      'hypothalamus_arcuate',
+      'pituitary_anterior',
+      'vta',
+    ],
+    functions: [
+      'Motorik',
+      'Aufmerksamkeit',
+      'Lernen',
+      'Prolaktinhemmung',
+      'Autoregulation dopaminerger Neurone',
+    ],
+    clinicalRelevance:
+      'Hauptzielstruktur typischer und atypischer Antipsychotika. D2-Blockade → antipsychotisch (mesolimbisch) + EPS-Risiko (nigrostriatal) + Prolaktinanstieg (tuberoinfundibulär)',
+  },
+  {
+    id: 'd3',
+    name: 'D3-Rezeptor',
+    shortName: 'D3',
+    description:
+      'D2-artiger Rezeptor. Stärker im limbischen System verteilt. Relevant für Motivation, Impulsivität und Belohnung.',
+    summary: 'D2-like Rezeptor mit limbischer Betonung; Motivation, Impulsivität',
+    tags: ['d2-like', 'gi', 'limbisch', 'motivation'],
+    modelStatus: 'established',
+    evidenceLevel: 'review',
+    confidence: 'medium',
+    relatedIds: ['d2', 'd4'],
+    neurotransmitterId: 'dopamine',
+    family: 'D2-like',
+    signalCoupling: ['Gi/o'],
+    cAMPEffect: 'decrease',
+    isAutoreceptor: false,
+    brainRegionIds: ['nucleus_accumbens', 'amygdala'],
+    functions: ['Motivation', 'Impulsivität', 'Belohnung', 'limbische Modulation'],
+    clinicalRelevance: 'Zielstruktur von Cariprazin und anderen neuen Antipsychotika',
+  },
+  {
+    id: 'd4',
+    name: 'D4-Rezeptor',
+    shortName: 'D4',
+    description:
+      'D2-artiger Rezeptor. Vor allem im PFC. Relevant für Kognition, Aufmerksamkeit und Impulskontrolle.',
+    summary: 'D2-like Rezeptor mit kortikaler Betonung; Kognition, Impulskontrolle',
+    tags: ['d2-like', 'gi', 'kognition', 'pfc'],
+    modelStatus: 'teaching_model',
+    evidenceLevel: 'review',
+    confidence: 'medium',
+    relatedIds: ['d2', 'd3'],
+    neurotransmitterId: 'dopamine',
+    family: 'D2-like',
+    signalCoupling: ['Gi/o'],
+    cAMPEffect: 'decrease',
+    isAutoreceptor: false,
+    brainRegionIds: ['pfc'],
+    functions: ['Kognition', 'Aufmerksamkeit', 'Impulskontrolle'],
+    clinicalRelevance: 'Clozapin hat hohe D4-Affinität; klinische Bedeutung komplex und diskutiert',
+  },
+];
+
+export const receptorsById = Object.fromEntries(
+  receptors.map((r) => [r.id, r])
+) as Record<string, Receptor>;
