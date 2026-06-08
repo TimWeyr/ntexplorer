@@ -1,14 +1,25 @@
 // ============================================================
 // Neurotransmitter Atlas – Brain Regions Data
-// SVG coordinate system: viewBox 0 0 560 400
-// Brain silhouette is approximately centered in the SVG.
-// Coordinates represent the center of each region node.
+//
+// SVG-Koordinatensystem: ViewBox 0 0 560 400
+// Ansicht: Mediale Sagittalansicht (linke Hemisphäre)
+//
+// Großhirn:     x 78–430, y 18–298
+// Corpus Call.: x 152–368, y 90–202
+// Thalamus:     cx 290, cy 232 (Oval rx=70, ry=43)
+// Kleinhirn:    x 314–468, y 234–340
+// Hirnstamm:    x 298–382, y 252–374
+//
+// Strukturpositionen orientieren sich an der tatsächlichen
+// neuroanatomischen Lage in der medialen Sagittalansicht.
 // ============================================================
 
 import type { BrainRegion } from '@/lib/types';
 
 export const brainRegions: BrainRegion[] = [
   // ── VTA ────────────────────────────────────────────────────
+  // Ventrales Tegmentum: Mittelhirn, dorsal des Hirnstamms
+  // In der Sagittalansicht: am oberen Rand des Hirnstamms
   {
     id: 'vta',
     name: 'Ventrales Tegmentum',
@@ -23,20 +34,14 @@ export const brainRegions: BrainRegion[] = [
     confidence: 'high',
     relatedIds: ['snpc', 'nucleus_accumbens', 'pfc', 'amygdala', 'hippocampus'],
     svgCoordinate: {
-      cx: 310,
-      cy: 248,
-      rx: 18,
-      ry: 12,
-      labelOffsetX: 0,
-      labelOffsetY: 22,
+      cx: 342,
+      cy: 262,
+      rx: 16,
+      ry: 11,
+      labelOffsetX: 26,
+      labelOffsetY: 0,
     },
-    functions: [
-      'Motivation',
-      'Salienz',
-      'Verstärkungslernen',
-      'emotionale Modulation',
-      'kognitive Modulation',
-    ],
+    functions: ['Motivation', 'Salienz', 'Verstärkungslernen', 'emotionale Modulation', 'kognitive Modulation'],
     bodySystems: ['cns'],
     afferentPathwayIds: [],
     efferentPathwayIds: ['mesolimbic', 'mesocortical', 'cerebellar_dopaminergic'],
@@ -45,6 +50,7 @@ export const brainRegions: BrainRegion[] = [
   },
 
   // ── SNpc ───────────────────────────────────────────────────
+  // Substantia nigra: direkt inferior/lateral zum VTA im Mittelhirn
   {
     id: 'snpc',
     name: 'Substantia nigra pars compacta',
@@ -58,14 +64,14 @@ export const brainRegions: BrainRegion[] = [
     confidence: 'high',
     relatedIds: ['dorsal_striatum', 'vta'],
     svgCoordinate: {
-      cx: 290,
-      cy: 268,
-      rx: 18,
-      ry: 12,
-      labelOffsetX: -30,
-      labelOffsetY: 20,
+      cx: 320,
+      cy: 276,
+      rx: 16,
+      ry: 11,
+      labelOffsetX: -28,
+      labelOffsetY: 0,
     },
-    functions: ['Motorik', 'Bewegungsauswahl', 'Feinabstimmung', 'Gewohnheitslernen', 'implizites Lernen'],
+    functions: ['Motorik', 'Bewegungsauswahl', 'Feinabstimmung', 'Gewohnheitslernen'],
     bodySystems: ['cns'],
     afferentPathwayIds: [],
     efferentPathwayIds: ['nigrostriatal'],
@@ -74,6 +80,7 @@ export const brainRegions: BrainRegion[] = [
   },
 
   // ── Nucleus accumbens ───────────────────────────────────────
+  // Basales Vorderhirn, unterhalb des Corpus Callosum-Knies
   {
     id: 'nucleus_accumbens',
     name: 'Nucleus accumbens',
@@ -88,12 +95,12 @@ export const brainRegions: BrainRegion[] = [
     confidence: 'high',
     relatedIds: ['vta', 'pfc', 'amygdala', 'hippocampus'],
     svgCoordinate: {
-      cx: 220,
+      cx: 185,
       cy: 210,
-      rx: 20,
-      ry: 14,
+      rx: 18,
+      ry: 12,
       labelOffsetX: -10,
-      labelOffsetY: 26,
+      labelOffsetY: 22,
     },
     functions: ['Motivation', 'Belohnung', 'Salienz', 'Annäherungsverhalten', 'Craving', 'Sucht'],
     bodySystems: ['cns'],
@@ -104,12 +111,13 @@ export const brainRegions: BrainRegion[] = [
   },
 
   // ── Dorsales Striatum ───────────────────────────────────────
+  // Zentral, etwa auf Höhe des Corpus Callosum, lateral davon
   {
     id: 'dorsal_striatum',
     name: 'Dorsales Striatum',
     shortName: 'Striatum',
     description:
-      'Hauptziel des nigrostriatalen Systems. Umfasst Nucleus caudatus und Putamen. Zentral für Motorik und Gewohnheitslernen.',
+      'Hauptziel des nigrostriatalen Systems. Umfasst Nucleus caudatus und Putamen.',
     summary: 'Motorisches Hauptziel des nigrostriatalen dopaminergen Systems',
     tags: ['motorik', 'basalganglien', 'nigrostriatal', 'gewohnheitslernen'],
     modelStatus: 'established',
@@ -117,15 +125,15 @@ export const brainRegions: BrainRegion[] = [
     confidence: 'high',
     relatedIds: ['snpc', 'vta', 'pfc'],
     svgCoordinate: {
-      cx: 235,
-      cy: 188,
-      rx: 22,
-      ry: 16,
+      cx: 224,
+      cy: 168,
+      rx: 30,
+      ry: 18,
       labelOffsetX: 8,
-      labelOffsetY: -22,
+      labelOffsetY: -25,
     },
     subregions: ['Nucleus caudatus', 'Putamen'],
-    functions: ['Motorik', 'Gewohnheitslernen', 'Handlungsauswahl', 'implizites Lernen'],
+    functions: ['Motorik', 'Gewohnheitslernen', 'Handlungsauswahl'],
     bodySystems: ['cns'],
     afferentPathwayIds: ['nigrostriatal'],
     efferentPathwayIds: [],
@@ -134,13 +142,14 @@ export const brainRegions: BrainRegion[] = [
   },
 
   // ── PFC ────────────────────────────────────────────────────
+  // Präfrontaler Kortex: oberer linker Frontallappen (anterior-superior)
   {
     id: 'pfc',
     name: 'Präfrontaler Cortex',
     shortName: 'PFC',
     abbreviation: 'PFC',
     description:
-      'Ziel mesokortikaler Projektionen. Umfasst dlPFC, mPFC, OFC. Zentral für höhere kognitive Funktionen.',
+      'Ziel mesokortikaler Projektionen. Umfasst dlPFC, mPFC, OFC.',
     summary: 'Zentraler Kortex für Planung, Arbeitsgedächtnis und Exekutivfunktionen',
     tags: ['kognition', 'planung', 'exekutiv', 'mesokortical'],
     modelStatus: 'established',
@@ -148,22 +157,15 @@ export const brainRegions: BrainRegion[] = [
     confidence: 'high',
     relatedIds: ['vta', 'acc', 'nucleus_accumbens', 'dorsal_striatum'],
     svgCoordinate: {
-      cx: 108,
-      cy: 150,
-      rx: 28,
-      ry: 20,
+      cx: 110,
+      cy: 148,
+      rx: 34,
+      ry: 22,
       labelOffsetX: 0,
       labelOffsetY: -28,
     },
     subregions: ['dlPFC', 'mPFC', 'orbitofrontaler Cortex (OFC)'],
-    functions: [
-      'Planung',
-      'Arbeitsgedächtnis',
-      'Aufmerksamkeit',
-      'Verhaltensinhibition',
-      'Zielsteuerung',
-      'top-down-Regulation',
-    ],
+    functions: ['Planung', 'Arbeitsgedächtnis', 'Aufmerksamkeit', 'Verhaltensinhibition', 'Zielsteuerung'],
     bodySystems: ['cns'],
     afferentPathwayIds: ['mesocortical'],
     efferentPathwayIds: [],
@@ -172,6 +174,7 @@ export const brainRegions: BrainRegion[] = [
   },
 
   // ── ACC ────────────────────────────────────────────────────
+  // Anteriorer cingulärer Kortex: entlang des Sulcus cinguli, oberhalb CC-Knie
   {
     id: 'acc',
     name: 'Anteriorer cingulärer Cortex',
@@ -186,12 +189,12 @@ export const brainRegions: BrainRegion[] = [
     confidence: 'high',
     relatedIds: ['pfc', 'vta', 'nucleus_accumbens'],
     svgCoordinate: {
-      cx: 148,
-      cy: 140,
-      rx: 22,
+      cx: 168,
+      cy: 108,
+      rx: 24,
       ry: 16,
-      labelOffsetX: 10,
-      labelOffsetY: -24,
+      labelOffsetX: 14,
+      labelOffsetY: -22,
     },
     functions: ['Konfliktmonitoring', 'Motivation', 'Fehlerverarbeitung', 'kognitive Kontrolle'],
     bodySystems: ['cns'],
@@ -202,6 +205,7 @@ export const brainRegions: BrainRegion[] = [
   },
 
   // ── Amygdala ───────────────────────────────────────────────
+  // Medialer Temporallappen, inferior zum Striatum
   {
     id: 'amygdala',
     name: 'Amygdala',
@@ -216,9 +220,9 @@ export const brainRegions: BrainRegion[] = [
     relatedIds: ['vta', 'nucleus_accumbens', 'hippocampus'],
     svgCoordinate: {
       cx: 248,
-      cy: 228,
+      cy: 238,
       rx: 18,
-      ry: 13,
+      ry: 12,
       labelOffsetX: 28,
       labelOffsetY: 0,
     },
@@ -231,6 +235,7 @@ export const brainRegions: BrainRegion[] = [
   },
 
   // ── Hippocampus ─────────────────────────────────────────────
+  // Medialer Temporallappen, posterior zur Amygdala – charakteristisch elongiert
   {
     id: 'hippocampus',
     name: 'Hippocampus',
@@ -244,12 +249,12 @@ export const brainRegions: BrainRegion[] = [
     confidence: 'high',
     relatedIds: ['vta', 'amygdala', 'nucleus_accumbens'],
     svgCoordinate: {
-      cx: 285,
-      cy: 218,
-      rx: 20,
-      ry: 13,
-      labelOffsetX: 28,
-      labelOffsetY: 0,
+      cx: 296,
+      cy: 244,
+      rx: 36,   // Sehr elongiert: Seepferd-Form des Hippocampus
+      ry: 11,
+      labelOffsetX: 0,
+      labelOffsetY: 20,
     },
     functions: ['Kontext', 'deklaratives Gedächtnis', 'Einbettung motivationaler Reize'],
     bodySystems: ['cns'],
@@ -260,6 +265,7 @@ export const brainRegions: BrainRegion[] = [
   },
 
   // ── Hypothalamus (arcuate) ──────────────────────────────────
+  // Zwischenhirn, inferior zum Thalamus – in der Sagittalansicht gut sichtbar
   {
     id: 'hypothalamus_arcuate',
     name: 'Hypothalamus / Nucleus arcuatus',
@@ -275,11 +281,11 @@ export const brainRegions: BrainRegion[] = [
     relatedIds: ['pituitary_anterior'],
     svgCoordinate: {
       cx: 240,
-      cy: 270,
+      cy: 260,
       rx: 20,
       ry: 13,
-      labelOffsetX: -36,
-      labelOffsetY: 16,
+      labelOffsetX: -34,
+      labelOffsetY: 14,
     },
     functions: ['endokrine Regulation', 'Prolaktinhemmung', 'Nahrungsverhalten'],
     bodySystems: ['cns', 'endocrine'],
@@ -290,6 +296,7 @@ export const brainRegions: BrainRegion[] = [
   },
 
   // ── Hypophysenvorderlappen ──────────────────────────────────
+  // Hängt via Infundibulum (Stiel) am Hypothalamus
   {
     id: 'pituitary_anterior',
     name: 'Hypophysenvorderlappen',
@@ -304,12 +311,12 @@ export const brainRegions: BrainRegion[] = [
     confidence: 'high',
     relatedIds: ['hypothalamus_arcuate'],
     svgCoordinate: {
-      cx: 220,
-      cy: 298,
-      rx: 14,
-      ry: 10,
-      labelOffsetX: -30,
-      labelOffsetY: 18,
+      cx: 222,
+      cy: 290,
+      rx: 13,
+      ry: 9,
+      labelOffsetX: -26,
+      labelOffsetY: 16,
     },
     functions: ['Prolaktinfreisetzung', 'Hormonproduktion'],
     bodySystems: ['endocrine'],
@@ -320,6 +327,7 @@ export const brainRegions: BrainRegion[] = [
   },
 
   // ── Cerebellum ──────────────────────────────────────────────
+  // Posterior-inferior, charakteristische Faltung
   {
     id: 'cerebellum',
     name: 'Cerebellum',
@@ -333,14 +341,14 @@ export const brainRegions: BrainRegion[] = [
     confidence: 'medium',
     relatedIds: ['vta', 'snpc', 'dorsal_striatum'],
     svgCoordinate: {
-      cx: 390,
-      cy: 258,
+      cx: 394,
+      cy: 288,
       rx: 30,
-      ry: 22,
+      ry: 20,
       labelOffsetX: 0,
-      labelOffsetY: 30,
+      labelOffsetY: 28,
     },
-    functions: ['Motorik', 'Timing', 'kognitive Koordination', 'Sequenzierung', 'Sprachfluss'],
+    functions: ['Motorik', 'Timing', 'kognitive Koordination', 'Sequenzierung'],
     bodySystems: ['cns'],
     afferentPathwayIds: ['cerebellar_dopaminergic'],
     efferentPathwayIds: [],
@@ -361,14 +369,7 @@ export const brainRegions: BrainRegion[] = [
     evidenceLevel: 'primary_research',
     confidence: 'medium',
     relatedIds: [],
-    svgCoordinate: {
-      cx: 88,
-      cy: 185,
-      rx: 10,
-      ry: 8,
-      labelOffsetX: -18,
-      labelOffsetY: 0,
-    },
+    svgCoordinate: { cx: 84, cy: 188, rx: 10, ry: 8, labelOffsetX: -18, labelOffsetY: 0 },
     functions: ['Lichtadaptation', 'circadiane Kopplung'],
     bodySystems: ['sensory'],
     afferentPathwayIds: [],
@@ -390,14 +391,7 @@ export const brainRegions: BrainRegion[] = [
     evidenceLevel: 'primary_research',
     confidence: 'medium',
     relatedIds: [],
-    svgCoordinate: {
-      cx: 70,
-      cy: 155,
-      rx: 10,
-      ry: 8,
-      labelOffsetX: -18,
-      labelOffsetY: 0,
-    },
+    svgCoordinate: { cx: 78, cy: 212, rx: 10, ry: 8, labelOffsetX: -18, labelOffsetY: 0 },
     functions: ['Modulation olfaktorischer Verschaltung'],
     bodySystems: ['sensory', 'cns'],
     afferentPathwayIds: [],

@@ -269,6 +269,7 @@ export interface AtlasState extends KnowledgeBase {
 export interface FilterState {
   showPathways: boolean;
   showBrainRegions: boolean;
+  showBrainDivisions: boolean;  // Anzeigeebenen: Groß-/Zwischen-/Kleinhirn, Hirnstamm
   showReceptors: boolean;
   showDisorders: boolean;
   showSymptoms: boolean;

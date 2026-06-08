@@ -90,7 +90,7 @@ function NeurotransmitterInfo({ id }: { id: string }) {
 
       <Separator className="bg-slate-700/50" />
 
-      <Accordion openMultiple defaultValue={['synthesis', 'receptors', 'functions', 'note']}>
+      <Accordion multiple defaultValue={['synthesis', 'receptors', 'functions', 'note']}>
         <AccordionItem value="synthesis" className="border-slate-700/50">
           <AccordionTrigger className="text-sm font-medium text-slate-200 hover:no-underline py-2">
             Synthese & Metabolismus
@@ -216,7 +216,7 @@ function PathwayInfo({ id }: { id: string }) {
         </div>
       )}
 
-      <Accordion openMultiple defaultValue={['functions', 'dysfunction', 'clinical']}>
+      <Accordion multiple defaultValue={['functions', 'dysfunction', 'clinical']}>
         <AccordionItem value="functions" className="border-slate-700/50">
           <AccordionTrigger className="text-sm font-medium text-slate-200 hover:no-underline py-2">
             Funktionen
@@ -289,7 +289,7 @@ function BrainRegionInfo({ id }: { id: string }) {
         </div>
       )}
 
-      <Accordion openMultiple defaultValue={['functions', 'pathways']}>
+      <Accordion multiple defaultValue={['functions', 'pathways']}>
         <AccordionItem value="functions" className="border-slate-700/50">
           <AccordionTrigger className="text-sm font-medium text-slate-200 hover:no-underline py-2">
             Funktionen
@@ -354,7 +354,7 @@ function DisorderInfo({ id }: { id: string }) {
         </div>
       )}
 
-      <Accordion openMultiple defaultValue={['symptoms', 'pathways', 'treatment']}>
+      <Accordion multiple defaultValue={['symptoms', 'pathways', 'treatment']}>
         <AccordionItem value="symptoms" className="border-slate-700/50">
           <AccordionTrigger className="text-sm font-medium text-slate-200 hover:no-underline py-2">
             Symptome
@@ -444,7 +444,7 @@ function MedicationPrincipleInfo({ id }: { id: string }) {
         <p className="text-sm text-slate-200">{m.mechanism}</p>
       </div>
 
-      <Accordion openMultiple defaultValue={['effects', 'examples', 'risks']}>
+      <Accordion multiple defaultValue={['effects', 'examples', 'risks']}>
         <AccordionItem value="effects" className="border-slate-700/50">
           <AccordionTrigger className="text-sm font-medium text-slate-200 hover:no-underline py-2">
             Bahneffekte

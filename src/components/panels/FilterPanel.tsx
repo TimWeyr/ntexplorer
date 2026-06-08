@@ -55,6 +55,12 @@ export function FilterPanel() {
         onCheckedChange={update('showBrainRegions')}
       />
       <FilterRow
+        id="filter-divisions"
+        label={LAYER_NAMES.brainDivisions}
+        checked={f.showBrainDivisions}
+        onCheckedChange={update('showBrainDivisions')}
+      />
+      <FilterRow
         id="filter-extension"
         label={LAYER_NAMES.extensionRegions}
         checked={f.showExtensionRegions}

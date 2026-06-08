@@ -79,7 +79,8 @@ export const STATE_COLORS = {
 
 export const LAYER_NAMES = {
   pathways: 'Bahnen',
-  brainRegions: 'Hirnareale',
+  brainRegions: 'Hirnareale (Dopamin)',
+  brainDivisions: 'Hirnabschnitte',
   receptors: 'Rezeptoren',
   disorders: 'Störungen',
   symptoms: 'Symptome',
@@ -116,6 +117,7 @@ export const CONFIDENCE_LABELS: Record<string, string> = {
 export const DEFAULT_FILTERS = {
   showPathways: true,
   showBrainRegions: true,
+  showBrainDivisions: false,
   showReceptors: false,
   showDisorders: false,
   showSymptoms: false,
